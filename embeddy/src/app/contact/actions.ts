@@ -16,6 +16,7 @@ function readField(form: FormData, name: string, max: number) {
 
 export async function submitInquiry(
   id: string,
+  topic: string | undefined,
   _previous: InquiryState,
   form: FormData,
 ): Promise<InquiryState> {
@@ -34,13 +35,14 @@ export async function submitInquiry(
     return { status: "error", message: "Enter your name, a valid email address and a message of 10–4,000 characters.", values }
   }
 
+  const recordedMessage = topic ? `Topic: ${topic}\n\n${message}` : message
   const sent: InquiryState = { status: "sent", message: "Your inquiry was received." }
   let saved = false
   try {
     const db = getDatabase()
-    await db.inquiry.createMany({ data: { id, ...values }, skipDuplicates: true })
+    await db.inquiry.createMany({ data: { id, name, email, message: recordedMessage }, skipDuplicates: true })
     const inquiry = await db.inquiry.findUniqueOrThrow({ where: { id } })
-    if (inquiry.name !== name || inquiry.email !== email || inquiry.message !== message) {
+    if (inquiry.name !== name || inquiry.email !== email || inquiry.message !== recordedMessage) {
       return { status: "error", message: "Reload the page to send a new inquiry.", values }
     }
 

@@ -1,0 +1,60 @@
+export const supportTopics = [
+  {
+    id: "resources",
+    label: "Resources",
+    title: "Self-service developer resources",
+    description: "Set up your toolchain, find a working example and look up the documentation for your board or SDK.",
+    details: ["Getting started guides", "Code examples and API references", "Developer community"],
+    action: "Browse developer resources",
+  },
+  {
+    id: "hardware-rf",
+    label: "Hardware & RF",
+    title: "Hardware and RF design guidance",
+    description: "Ask about chip or module selection, board bring-up, or antenna placement before committing to a layout.",
+    details: ["Chip or module part number", "Board revision and antenna type", "The design question you want to resolve"],
+    action: "Ask about hardware",
+  },
+  {
+    id: "software",
+    label: "Software",
+    title: "Firmware and SDK support",
+    description: "Get help narrowing down build failures, peripheral integration issues or unexpected behavior on the device.",
+    details: ["Board and SDK version", "Steps to reproduce the issue", "Relevant error logs"],
+    action: "Ask about software",
+  },
+  {
+    id: "cloud",
+    label: "Cloud",
+    title: "Cloud integration support",
+    description: "Discuss device provisioning, telemetry and remote updates for a connected product.",
+    details: ["Cloud platform and integration stage", "Device connectivity and fleet size", "The workflow you need help with"],
+    action: "Ask about cloud integration",
+  },
+  {
+    id: "certification",
+    label: "Certification",
+    title: "Certification questions",
+    description: "Ask which product documentation is available and what to prepare for testing in your target markets.",
+    details: ["Module and radio technologies", "Target countries or regions", "Applicable standards, if known"],
+    action: "Ask about certification",
+  },
+  {
+    id: "manufacturing",
+    label: "Manufacturing",
+    title: "Preparing for production",
+    description: "Discuss the move from prototype to production, including component selection, firmware programming and factory testing.",
+    details: ["Target production volume and schedule", "Hardware and firmware revisions", "Programming and test requirements"],
+    action: "Discuss manufacturing",
+  },
+  {
+    id: "on-site",
+    label: "On-site support",
+    title: "On-site engineering inquiries",
+    description: "Tell us about a bring-up, integration or production issue and ask whether on-site assistance is available.",
+    details: ["Site location", "Project stage and issue", "Preferred timing"],
+    action: "Ask about on-site support",
+  },
+] as const
+
+export type SupportTopicId = (typeof supportTopics)[number]["id"]
