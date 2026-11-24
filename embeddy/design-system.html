@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embeddy · Architecture and design system</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; font: 1rem/1.55 var(--font-body); color: var(--foreground); background: var(--background) }
+main { max-width: 76rem; margin: auto; padding: 2rem clamp(1.25rem,5vw,4rem) 5rem }
+header, .row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap }
+header { justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--input) }
+.brand { font-weight: 750; letter-spacing: -.06em; font-size: 1.75rem }
+nav a { margin-inline-end: 1rem } a { color: var(--primary); text-underline-offset: .2em }
+h1,h2,h3,p { margin: 0 } h1 { font-size: clamp(2.4rem,6vw,5rem); line-height: 1; letter-spacing: -.055em; margin: 3.5rem 0 1rem }
+h2 { font-size: clamp(1.75rem,4vw,2.65rem); line-height: 1.1; letter-spacing: -.045em; margin: 3.5rem 0 1.5rem }
+h3 { font-size: 1.15rem; margin-bottom: .35rem }
+p { max-width: 68ch; margin-bottom: .85rem } .intro { font-size: 1.2rem }
+.swatches,.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)) }
+.swatches { grid-template-columns: repeat(auto-fit,minmax(9rem,1fr)); gap: .5rem }
+.swatch,article { background: var(--card); padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius) }
+.swatch { border-top: 3.25rem solid var(--sample) } small,code { font: .875rem/1.5 var(--font-data) } small { display: block; color: var(--muted-foreground) }
+.grid { margin: 1rem 0 } article p:last-child { margin: 0 } .button { display: inline-flex; align-items: center; min-height: 44px; padding: .6rem 1rem; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); text-decoration: none; font-weight: 600 }
+.button:hover { background: var(--primary-hover) } .tag { background: var(--accent); color: var(--accent-foreground); padding: .2rem .6rem; border-radius: .25rem }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px } dt { font-weight: 700 } dd { margin: .25rem 0 1rem; max-width: 75ch }
+.routes { padding: 0; list-style: none } .routes li { display: grid; grid-template-columns: minmax(10rem,1fr) 3fr; padding: .75rem 0; border-top: 1px solid var(--border); gap: 1rem }
+@media(max-width: 42rem) { .routes li { grid-template-columns: 1fr; gap: .1rem } }
+</style>
+<main>
+<header><span class="brand">embeddy</span><nav aria-label="Specification"><a href="#visual">Design system</a><a href="#architecture">Architecture</a></nav></header>
+<h1>Architecture &amp;<br>design system</h1>
+<p class="intro">A company website for wireless semiconductors, embedded software and IoT solutions. The primary journey runs from choosing hardware to finding its specifications, compatible software and first-build guide.</p>
+<section id="visual"><h2>Light theme</h2>
+<div class="swatches">
+<div class="swatch" style="--sample:var(--foreground)">Ink<small>#162E30 · text</small></div>
+<div class="swatch" style="--sample:var(--primary)">Deep teal<small>#00665F · action</small></div>
+<div class="swatch" style="--sample:var(--secondary)">Mist<small>#DEEEEA · selection</small></div>
+<div class="swatch" style="--sample:var(--accent)">Citron<small>#E8F2B7 · emphasis</small></div>
+<div class="swatch" style="--sample:var(--background)">Porcelain<small>#F5F8F7 · canvas</small></div>
+</div>
+<div class="grid"><article><h3>Typography</h3><p>Instrument Sans for headings and prose. IBM Plex Mono for part numbers, dimensions and version strings. Load fonts with next/font in the application. This offline sheet uses installed fonts and system fallbacks.</p><code>2.4 GHz · 3.3 V</code></article>
+<article><h3>Layout</h3><p>Use a 4 px spacing unit. Use 8, 16 and 24 px inside components and 48–80 px between sections. Cap the content width at 1200 px. Use 4 columns on mobile, 8 at 768 px and 12 at 1024 px.</p></article>
+<article><h3>Product imagery</h3><p>Show a board from above on a white field. Keep its orientation consistent across the catalog. Place the part number and image caption outside the photograph so both remain selectable.</p></article></div>
+<h3>Component specimen</h3>
+<article><small>RESOURCE / DESIGN REFERENCE</small><h3>Product detail template</h3><p>Give the part number, compatible SDK and technical documents predictable positions on every product page.</p><div class="row"><a class="button" href="#templates">View template</a><span class="tag">Reference</span></div></article>
+<h2>Components &amp; interaction</h2><dl>
+<dt>NavigationMenu and Sheet</dt><dd>Desktop menus group links by task. Use a labelled menu button and a slide-in sheet below 1024 px. Escape closes the open panel and focus returns to its trigger.</dd>
+<dt>Button, Input and Badge</dt><dd>Use one filled teal action per component. Secondary actions use a white surface with an input-colored outline. Show a visible label above inputs. Pair errors with an inline message. Reserve citron for short informational labels.</dd>
+<dt>Card and Table</dt><dd>Link each catalog entry through its product title. Align specification values by unit and use row headers. On small screens use stacked key–value rows for single products and a labelled scroll region for comparison tables.</dd>
+<dt>Icons and Framer Motion</dt><dd>Use 20 px outline SVG icons with 1.75 px strokes. Wrap the disclosure chevron in a Framer Motion span and rotate it 180° in 140 ms when expanded. Animate panel opacity and 6 px of travel over 200 ms. With reduced motion enabled, switch states immediately. Expose expanded state through the trigger’s aria-expanded attribute.</dd>
+<dt>Text and focus</dt><dd>Use 16 px body text, 14 px labels, 24–40 px section titles and 40–72 px display text. Keep body lines under 70 characters. Use a 3 px teal focus outline with a 3 px offset and 44 px touch targets for standalone controls.</dd>
+</dl></section>
+<section id="architecture"><h2>Information architecture</h2>
+<p>The reference groups hardware, SDKs, cloud, solutions, support and ecosystem resources into separate menus. Embeddy groups SDKs and cloud under Software, and documentation and community under Developers. <a href="https://www.espressif.com/">Reference navigation</a></p>
+<ul class="routes">
+<li><strong>Home</strong><span><code>/</code><br>Featured hardware, hardware categories, developer starting points and recent updates.</span></li>
+<li><strong>Hardware</strong><span><code>/hardware/[category]/[slug]</code><br>Catalog → SoCs, modules or development kits → product detail. Each parent path is a browsable index.</span></li>
+<li><strong>Software</strong><span><code>/software/[slug]</code><br>SDKs, tools and cloud offerings, with supported hardware and documentation.</span></li>
+<li><strong>Solutions</strong><span><code>/solutions/[slug]</code><br>Use case → system overview → applicable hardware and software.</span></li>
+<li><strong>Developers</strong><span><code>/developers/[slug]</code><br>Index of getting-started guides, downloads, technical documents and community resources.</span></li>
+<li><strong>Company &amp; contact</strong><span><code>/company</code> · <code>/company/news/[slug]</code> · <code>/contact</code><br>Organization and updates under Company. Contact is a utility link for sales and technical inquiries.</span></li>
+</ul>
+<h2 id="templates">Page templates</h2>
+<div class="grid"><article><h3>Catalog</h3><p>Breadcrumb, category title, filters, result count, then a consistent product grid. Store filters in URL search parameters. Empty results preserve selected filters and offer a clear-filters action.</p></article>
+<article><h3>Product detail</h3><p>Breadcrumb, part number and board image, followed by the primary datasheet action. Place specifications, compatible SDKs and dated downloads beneath the introduction. Omit actions for unavailable files.</p></article>
+<article><h3>Developer resource</h3><p>Title, applicable products and software version precede prerequisites and numbered steps. Close with downloads and a link back to supported hardware.</p></article></div>
+<h2>Next.js application structure</h2>
+<dl><dt><code>src/app/</code></dt><dd>App Router owns the route tree above. The root layout sets fonts, imports the global Tailwind stylesheet and renders the shared header and footer. Server Components render index pages, details and metadata from typed content.</dd>
+<dt><code>src/content/</code> and <code>src/lib/catalog.ts</code></dt><dd>Start with versioned TypeScript records. Product stores a stable ID, category, slug, title, image with alt text, specification rows with units, and related software and resource IDs. Resource stores a title, type, destination and optional version. Resolve relationships in the catalog layer and return a 404 for unknown slugs.</dd>
+<dt><code>src/components/ui/</code></dt><dd>Keep shadcn/ui primitives here. Style them with semantic Tailwind utilities such as bg-primary and text-primary-foreground. Import the companion tokens.css into the global CSS after Tailwind. It supplies the light palette and Tailwind v4 theme mapping.</dd>
+<dt><code>src/components/catalog/</code> and <code>src/components/navigation/</code></dt><dd>Compose shared primitives into ProductCard, SpecificationTable, ResourceList, CatalogFilters and SiteHeader. Keep client boundaries at interactive controls such as mobile navigation, filter selectors and animated disclosures. Pass serializable data from the route.</dd>
+<dt><code>src/lib/motion.ts</code></dt><dd>Centralize Framer Motion durations and easing to match the CSS tokens. Apply the reduced-motion preference in the shared animated components so every disclosure inherits the same behavior.</dd></dl>
+</section></main></html>

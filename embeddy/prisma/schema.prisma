@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+model SearchDocument {
+  id          String @id
+  title       String
+  description String
+  category    String
+  href        String
+}
+
+model Inquiry {
+  id                String   @id @db.Uuid
+  name              String
+  email             String
+  message           String
+  createdAt         DateTime @default(now())
+  notificationId    String?
+}

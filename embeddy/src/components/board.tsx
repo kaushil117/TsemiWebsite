@@ -1,0 +1,15 @@
+// Oblique projection of a reference PCB. The same geometry is used for both pin rows.
+export function Board(){return <figure className="board"><svg viewBox="0 0 520 370" role="img" aria-labelledby="board-title"><title id="board-title">Illustrated development board with a radio module, USB port and two pin headers</title>
+<defs><linearGradient id="pcb" x2="1" y2="1"><stop stopColor="#23847b"/><stop offset="1" stopColor="#174a4d"/></linearGradient><linearGradient id="metal" x2=".8" y2="1"><stop stopColor="#fbfaf2"/><stop offset=".6" stopColor="#cad6cf"/><stop offset="1" stopColor="#9eafa9"/></linearGradient><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#9eb9ac"/></pattern></defs>
+<rect width="520" height="370" fill="url(#grid)"/>
+<g transform="matrix(1.16,-.55,.86,.72,78,173)">
+<rect x="2" y="11" width="228" height="177" rx="10" fill="#9db8ab" opacity=".4"/><rect y="5" width="228" height="177" rx="10" fill="#103e40"/><rect width="228" height="177" rx="10" fill="url(#pcb)" stroke="#113e3d" strokeWidth="2"/>
+{Array.from({length:10},(_,i)=><path key={i} d={`M${26+i*12} 38v${12+i*3}l22 22v40l22 22`} fill="none" stroke="#75b4a0" strokeWidth="1.4"/>)}
+{[11,155].map(y=><g key={y}><rect x="15" y={y} width="198" height="12" rx="2" fill="#172e30"/>{Array.from({length:16},(_,i)=><g key={i}><rect x={18+i*12} y={y-4} width="6" height="9" fill="#c5b780"/><rect x={18+i*12} y={y-4} width="5" height="4" fill="#faeac0"/></g>)}</g>)}
+<rect x="117" y="34" width="106" height="103" rx="3" fill="#203e40"/><path d="M201 42h13v10h-13v10h13v10h-13v10h13v10h-13v10h13v10h-13v16" stroke="#d2bc83" strokeWidth="3" fill="none"/>
+<rect x="120" y="33" width="76" height="101" rx="4" fill="#9daca6"/><rect x="116" y="29" width="76" height="101" rx="4" fill="url(#metal)" stroke="#f3f3df"/><g fill="#415954" fontFamily="monospace"><text x="125" y="65" fontSize="12" fontWeight="bold">embeddy</text><text x="125" y="83" fontSize="7">RADIO MODULE</text><path d="M125 94h39m-39 4h28" stroke="#748a81"/></g>
+<rect x="62" y="67" width="28" height="30" rx="2" fill="#102b2b" stroke="#adc0ad" strokeDasharray="2 2" strokeWidth="4"/>
+{[43,104,119].map(y=><g key={y}>{[44,59,74,89].map(x=><rect key={x} x={x} y={y} width="8" height="4" fill="#caba97" stroke="#c7cec2"/>)}</g>)}
+<rect x="-6" y="64" width="37" height="46" rx="4" fill="#829994"/><rect x="-9" y="59" width="36" height="46" rx="4" fill="url(#metal)" stroke="#edf2eb"/><path d="M-7 63v37" stroke="#1c3635" strokeWidth="5"/>
+<text x="38" y="145" fontSize="8" letterSpacing="1" fill="#d9ebe2" fontFamily="monospace">EMBEDDY  /  DEV BOARD</text></g>
+<g fontFamily="monospace" fontSize="11" fill="#3c6156" stroke="#739b8d"><path d="M318 116l26-42h58M152 235l-30 46H61" fill="none"/><circle cx="318" cy="116" r="3"/><circle cx="152" cy="235" r="3"/><text x="345" y="67" stroke="none">RF MODULE</text><text x="61" y="298" stroke="none">USB I/O</text></g></svg><figcaption>Development board <span>Hardware reference</span></figcaption></figure>}
