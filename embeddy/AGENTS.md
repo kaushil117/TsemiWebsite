@@ -10,4 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Git workflow
 
-After each requested change, verify the result and commit the relevant project files with a descriptive message. Keep unrelated work in separate commits.
+After each requested change, verify the result and summarize the pending edits. Wait for explicit user approval before creating each Git commit. Approval applies only to the changes presented.
