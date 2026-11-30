@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { brandName } from "@/content/brand"
 import { searchSite } from "@/lib/search"
 
 export const metadata: Metadata = { title: "Search", robots: { index: false } }
@@ -18,13 +19,13 @@ export default async function SearchPage({
       results = await searchSite(query)
     } catch {
       unavailable = true
-      console.error("Embeddy search could not query PostgreSQL.")
+      console.error(`${brandName} search could not query PostgreSQL.`)
     }
   }
 
   return (
     <main id="main" className="shell index">
-      <h1>Search Embeddy</h1>
+      <h1>Search {brandName}</h1>
       <form action="/search" method="get" className="site-form">
         <label htmlFor="query">Search products, software and resources</label>
         <div className="search-input-row">

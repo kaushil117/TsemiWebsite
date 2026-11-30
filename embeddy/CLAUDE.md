@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Project: **Embeddy** — Next.js 16 website showcasing ESP32 wireless semiconductors, IoT modules, and dev boards (similar to Espressif products). Uses Tailwind CSS v4 with Radix UI primitives for accessible components.
+Project: **TSEMI Chips and Technologies Private Limited** — Next.js 16 website showcasing ESP32 wireless semiconductors, IoT modules, and dev boards (similar to Espressif products). Uses Tailwind CSS v4 with Radix UI primitives for accessible components.
 
 ---
 

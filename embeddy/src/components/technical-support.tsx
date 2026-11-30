@@ -25,7 +25,7 @@ export function TechnicalSupport() {
   return (
     <section id="technical-support" aria-labelledby="technical-support-heading" className="border-b border-border bg-background py-12 sm:py-16">
       <div className="shell">
-        <h2 id="technical-support-heading" className="text-3xl font-semibold tracking-tight sm:text-5xl">
+        <h2 id="technical-support-heading" className="text-center text-3xl font-semibold tracking-tight sm:text-5xl">
           We Support You as <span className="text-primary">Technical Experts</span>
         </h2>
         <div className="mt-7 grid items-start gap-4 lg:mt-9 lg:grid-cols-[15rem_minmax(0,1fr)]">

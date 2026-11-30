@@ -6,9 +6,9 @@ import { Megaphone, X } from "lucide-react"
 
 const announcement = {
   id: "hardware-portfolio",
-  message: "Explore our wireless chips, modules and development kits.",
-  action: "Browse hardware",
-  href: "/hardware",
+  message: "Planning a custom chip or wireless module?",
+  action: "Talk to TSEMI",
+  href: "/contact?topic=hardware-rf",
 }
 const storageKey = `embeddy:announcement:${announcement.id}`
 

@@ -1,8 +1,8 @@
-# Embeddy
+# TSEMI Chips and Technologies Private Limited
 
 ## Local setup
 
-1. On Neon's Free plan, create a PostgreSQL database for Embeddy.
+1. On Neon's Free plan, create a PostgreSQL database for TSEMI.
 2. Copy `.env.example` to `.env` in this folder. Set `DATABASE_URL` to the pooled Neon connection and `DIRECT_URL` to the direct connection for the same database.
 3. Set `RESEND_API_KEY`, `INQUIRY_FROM` to a sender on a domain verified in Resend, and `INQUIRY_TO` to the team's inquiry inbox.
 4. Run these commands from this folder.

@@ -1,8 +1,9 @@
 "use client"
 import {useState} from "react"
 import Link from "next/link"
+import { BrandLink } from "@/components/brand-link"
 import * as Sheet from "@radix-ui/react-dialog"
-import {ChevronDown, Menu, X, BookOpen, CircuitBoard, Search} from "lucide-react"
+import {ChevronDown, Menu, X, BookOpen, Search} from "lucide-react"
 import {motion,useReducedMotion} from "framer-motion"
 import {sections,type Section} from "@/content/navigation"
 import {NavigationMenu,NavigationMenuList,NavigationMenuItem,NavigationMenuTrigger,NavigationMenuContent,NavigationMenuLink} from "@/components/ui/navigation-menu"
@@ -17,7 +18,7 @@ export function Header(){
   const [active,setActive]=useState(""), [mobile,setMobile]=useState(false)
   const reduced=useReducedMotion()
   return <header className="site-header"><div className="shell header-inner">
-    <Link href="/" className="brand"><CircuitBoard aria-hidden="true"/>embeddy</Link>
+    <BrandLink />
     <NavigationMenu className="desktop" value={active} onValueChange={setActive} aria-label="Main navigation"><NavigationMenuList>{sections.map(s=><NavigationMenuItem key={s.slug} value={s.slug}>
       <NavigationMenuTrigger className="trigger">{s.title}<motion.span aria-hidden animate={{rotate:active===s.slug?180:0}} transition={{duration:reduced?0:.14}}><ChevronDown size={14}/></motion.span></NavigationMenuTrigger>
       <NavigationMenuContent className="mega"><motion.div className="shell mega-inner" initial={{opacity:reduced?1:0,y:reduced?0:-6}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.2}}>
@@ -25,7 +26,7 @@ export function Header(){
         <Groups section={s} desktop/>
       </motion.div></NavigationMenuContent></NavigationMenuItem>)}</NavigationMenuList></NavigationMenu>
     <div className="header-utilities">
-      <a className="docs external-docs" href="https://docs.espressif.com/"><BookOpen size={17} aria-hidden="true"/> ESP docs</a>
+      <Link className="docs external-docs" href="/#technical-support"><BookOpen size={17} aria-hidden="true"/> Technical support</Link>
       <Link className="docs" href="/contact">Contact</Link>
       <Link className="docs min-w-11" href="/search" aria-label="Search"><Search size={20} aria-hidden="true"/></Link>
     </div>

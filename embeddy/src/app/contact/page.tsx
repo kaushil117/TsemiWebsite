@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto"
 import type { Metadata } from "next"
+import { companyProfile } from "@/content/company"
+import { brandName } from "@/content/brand"
 import { supportTopics } from "@/content/support"
 import { submitInquiry } from "./actions"
 import { InquiryForm } from "./inquiry-form"
@@ -16,8 +18,10 @@ export default async function ContactPage({
   const supportTopic = supportTopics.find((option) => option.id === topic)
   return (
     <main id="main" className="shell index">
-      <h1>Contact Embeddy</h1>
+      <h1>Contact {brandName}</h1>
       <p className="intro">Send us a question about hardware, software or your next IoT project.</p>
+      <a className="section-link" href={`mailto:${companyProfile.email}`}>{companyProfile.email}</a>
+      <p className="text-muted-foreground">{companyProfile.locations}</p>
       {supportTopic && <p className="mt-4 font-semibold text-primary">Topic: {supportTopic.label}</p>}
       <InquiryForm action={submitInquiry.bind(null, randomUUID(), supportTopic?.label)} />
     </main>

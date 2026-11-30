@@ -1,9 +1,12 @@
 import Link from "next/link"
 import { Cpu, Terminal, Layers3, BookOpen, Building2 } from "lucide-react"
 import { BuildSmart } from "@/components/build-smart"
+import { GetInTouch } from "@/components/get-in-touch"
 import { HeroCarousel } from "@/components/hero-carousel"
 import { TechnicalSupport } from "@/components/technical-support"
 import { sections } from "@/content/navigation"
+
+export const dynamic = "force-dynamic"
 
 const icons = [Cpu, Terminal, Layers3, BookOpen, Building2]
 
@@ -14,7 +17,7 @@ export default function Home() {
       <BuildSmart />
       <TechnicalSupport />
       <section className="shell home-sections">
-        <h2>Products, solutions and support</h2>
+        <h2 className="text-center">Products, solutions and support</h2>
         <div className="cards">
           {sections.map((section, index) => {
             const Icon = icons[index]
@@ -28,6 +31,7 @@ export default function Home() {
           })}
         </div>
       </section>
+    <GetInTouch />
     </main>
   )
 }

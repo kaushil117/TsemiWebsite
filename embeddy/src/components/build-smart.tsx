@@ -4,11 +4,13 @@ import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
 import { Cloud, Cpu, Layers3, Radio, ShieldCheck, Wrench } from "lucide-react"
 
+import { brandName } from "@/content/brand"
+
 const capabilities = [
   {
     id: "engineering",
     title: "Full-stack engineering",
-    description: "Choose a chip, prototype on a development board and build your firmware with SDKs and reusable components.",
+    description: "Define what the chip, module and embedded software need to do together.",
     icon: Layers3,
     links: [
       { label: "Explore hardware", href: "/hardware" },
@@ -18,37 +20,37 @@ const capabilities = [
   {
     id: "wireless",
     title: "Wireless connectivity",
-    description: "Explore Wi-Fi and Bluetooth for direct connectivity, and Matter and mesh networking for connected devices.",
+    description: "Specify the wireless interfaces, range and power budget your product needs.",
     icon: Radio,
     links: [{ label: "Explore connectivity", href: "/solutions" }],
   },
   {
     id: "cloud",
     title: "IoT cloud integration",
-    description: "Connect devices to cloud services for provisioning, monitoring and remote diagnostics.",
+    description: "Identify how your device will be provisioned, updated and monitored.",
     icon: Cloud,
-    links: [{ label: "Explore cloud tools", href: "https://rainmaker.espressif.com/" }],
+    links: [{ label: "Discuss cloud integration", href: "/contact?topic=cloud" }],
   },
   {
     id: "security",
     title: "Device security",
     description: "Plan how your device will verify its firmware, protect stored data and receive secure updates.",
     icon: ShieldCheck,
-    links: [{ label: "Read security guidance", href: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/index.html" }],
+    links: [{ label: "Discuss device security", href: "/contact?topic=software" }],
   },
   {
     id: "edge-ai",
-    title: "On-device AI",
-    description: "Process speech and vision on the device for applications that need to respond locally.",
+    title: "Edge computing",
+    description: "Define which workloads should run on the device and what latency and power limits they must meet.",
     icon: Cpu,
-    links: [{ label: "Explore edge AI", href: "/solutions" }],
+    links: [{ label: "Explore edge solutions", href: "/solutions" }],
   },
   {
     id: "prototyping",
-    title: "Rapid prototyping",
-    description: "Set up your toolchain, try working examples and get your first application running on a board.",
+    title: "Prototype planning",
+    description: "Bring your target interfaces, workload and prototype milestones to the design discussion.",
     icon: Wrench,
-    links: [{ label: "Start developing", href: "/developers" }],
+    links: [{ label: "Prepare your inquiry", href: "/developers" }],
   },
 ]
 
@@ -62,8 +64,8 @@ export function BuildSmart() {
       className="border-b border-border bg-card py-12 sm:py-16"
     >
       <div className="shell">
-        <h2 id="build-smart-title" className="text-3xl font-semibold tracking-tight sm:text-5xl">
-          Build Smart with <span className="text-primary">Embeddy</span>
+        <h2 id="build-smart-title" className="text-center text-3xl font-semibold tracking-tight sm:text-5xl">
+          Build Smart with <span className="text-primary">{brandName}</span>
         </h2>
         <div className="mt-7 grid auto-rows-fr gap-3 sm:grid-cols-2 lg:mt-9 lg:grid-cols-4">
           {capabilities.map(({ id, title, description, icon: Icon, links }, index) => (
