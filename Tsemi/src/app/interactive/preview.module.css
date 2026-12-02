@@ -1,0 +1,100 @@
+:global(body):has(.preview) {
+  color-scheme: dark;
+  --background: #0c0e15;
+  --foreground: #f4f6ff;
+  --card: #151924;
+  --popover: #151924;
+  --muted: #1b2030;
+  --muted-foreground: #b5bfd3;
+  --primary: #aab9ff;
+  --primary-hover: #c9d3ff;
+  --primary-foreground: #12182d;
+  --accent: #242e50;
+  --accent-foreground: #d7e0ff;
+  --secondary: #101521;
+  --secondary-foreground: #c5cee0;
+  --border: #333c51;
+  --input: #737f9a;
+  --ring: #9eafff;
+  --destructive: #ff9da6;
+  --destructive-foreground: #260b11;
+}
+:global(body):has(.preview) :global([data-brand-logo="light"]) { display: none; }
+:global(body):has(.preview) :global([data-brand-logo="dark"]) { display: block; }
+
+.preview :global(#build-smart) { background-image: url("/tsemi/floorplan-dark.svg"); }
+.preview :global(#technical-support) { background-image: url("/tsemi/chip-dark.svg"); }
+.preview :global(#get-in-touch) { background-image: url("/tsemi/traces-dark.svg"); }
+
+.hero {
+  background:
+    url("/tsemi/traces-dark.svg") right bottom / min(60rem, 100%) auto no-repeat,
+    radial-gradient(ellipse at 75% 45%, #28365d, transparent 57%),
+    linear-gradient(135deg, #101420, #080a10);
+}
+.studio { position: relative; display: grid; place-items: center; aspect-ratio: 1.25; width: 100%; max-width: 44rem; margin: auto; perspective: 1000px; }
+.studio::before { content: ""; position: absolute; width: 51%; height: 23%; bottom: 18%; border-radius: 50%; background: #020309bf; filter: blur(20px); }
+.studio figcaption { position: absolute; bottom: 0; display: flex; gap: .75rem; align-items: center; font: .8rem var(--font-data); }
+.studio figcaption span { color: var(--muted-foreground); }
+.package { position: relative; width: 54%; aspect-ratio: 1; transform-style: preserve-3d; transform: rotateX(53deg) rotateZ(-32deg); }
+.package > div { position: absolute; border-radius: 6%; }
+.contacts { inset: -2%; background: repeating-linear-gradient(90deg,#747880 0 1%,#e7d2a4 1% 2%,transparent 2% 4%),repeating-linear-gradient(0deg,#9c8a68 0 2%, transparent 2% 4%); }
+.substrate { inset: 0; transform: translateZ(5px); background-color: #26374b; background-image: repeating-linear-gradient(45deg,transparent 0 6px,#82978155 7px,transparent 8px); border: 4px solid #263248; box-shadow: 0 4px 0 #141d2b; }
+.die { inset: 15%; transform: translateZ(15px); border: 4px solid #a8a1c0; background: repeating-linear-gradient(90deg,transparent 0 12%,#162b51 12% 13%),repeating-linear-gradient(0deg,transparent 0 12%,#20315a 12% 13%),linear-gradient(135deg,#64c1b9,#6c77b2 40%,#cf84b2 65%,#9fba97); }
+.lid { inset: 7%; display: grid; align-content: center; justify-items: center; transform: translateZ(23px); border: 1px solid #f7fbff; background: linear-gradient(130deg,#eff2f6,#a8b2c4 35%,#e1e5ec 66%,#a0aabd); box-shadow: 1px 4px 0 #778295; color: #344158; }
+.lid strong { font-size: clamp(1.5rem,4vw,3.8rem); letter-spacing: -.05em; }
+.lid span { font: .62rem var(--font-data); letter-spacing: .16em; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px) and (min-height: 500px) {
+    .hero { height: 170svh; view-timeline-name: --package-reveal; }
+    .hero .heroGrid { position: sticky; top: 0; min-height: 100svh; }
+    .package, .die, .lid { animation: turn linear both; animation-timeline: --package-reveal; animation-range: contain 0% contain 100%; }
+    .die { animation-name: liftDie; }
+    .lid { animation-name: liftLid; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+    .studio { view-timeline-name: --mobile-reveal; }
+    .die, .lid { animation: liftDie linear both; animation-timeline: --mobile-reveal; animation-range: entry 5% exit 15%; }
+    .lid { animation-name: liftLid; }
+  }
+}
+@keyframes turn { to { transform: rotateX(62deg) rotateZ(-15deg); } }
+@keyframes liftDie { to { transform: translateZ(clamp(32px,5vw,76px)); } }
+@keyframes liftLid { to { transform: translateZ(clamp(66px,10vw,155px)); } }
+@media (prefers-reduced-motion: reduce) {
+  .die { transform: translateZ(36px); }
+  .lid { transform: translateZ(78px); }
+}
+.heroGrid { display: grid; grid-template-columns: 1fr minmax(0,.85fr); align-items: center; gap: clamp(2rem,6vw,7rem); padding-block: clamp(3rem,6vw,6rem); }
+.heroGrid h1 { max-width: 12ch; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.actions a, .overview { display: inline-flex; align-items: center; gap: .6rem; }
+.actions :global(.primary):hover { background: var(--primary-hover); }
+.explorer { padding-block: clamp(3rem,5vw,5rem); scroll-margin-top: 6rem; }
+.explorer h2 { text-align: center; font-size: clamp(2rem,4vw,3.3rem); letter-spacing: -.05em; }
+.grid { display: grid; grid-template-columns: minmax(12rem,1fr) minmax(0,3fr); margin-top: 2rem; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.choices { display: flex; flex-direction: column; background: var(--muted); padding: .75rem; gap: .25rem; }
+.choices button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1rem; border-radius: 7px; text-align: left; cursor: pointer; }
+.choices button:hover, .choices button:focus-visible { background: var(--card); }
+.choices button[aria-pressed=true] { background: var(--foreground); color: var(--background); }
+.panel { padding: clamp(1.25rem,3.5vw,3rem); background: var(--card); }
+.content h3 { font-size: clamp(1.8rem,3vw,2.6rem); letter-spacing: -.045em; }
+.content p, .resources span { color: var(--muted-foreground); }
+.resources { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-block: 1.5rem; }
+.resources a { display: grid; grid-template-columns: 1fr auto; gap: .4rem; padding-block: 1rem; border-top: 2px solid var(--border); }
+.resources a:is(:hover,:focus-visible) { border-color: var(--primary); }
+.resources span { grid-row: 2; }
+.resources svg { grid-column: 2; grid-row: 1; color: var(--primary); }
+.overview { color: var(--primary); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .content { animation: enter .25s ease-out; }
+  .resources svg { transition: transform .18s; }
+  .resources a:hover svg { transform: translateX(4px); }
+}
+@keyframes enter { from { opacity: .45; transform: translateY(5px); } }
+@media (max-width: 760px) {
+  .heroGrid, .grid, .resources { grid-template-columns: 1fr; }
+  .choices { flex-direction: row; flex-wrap: wrap; }
+  .choices button { padding: .55rem .75rem; }
+  .choices svg { display: none; }
+}

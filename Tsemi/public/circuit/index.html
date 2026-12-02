@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit module · TSEMI</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0c0e15;color:#f4f6ff;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:clamp(20px,5vw,76px)}
+a{color:inherit;text-underline-offset:4px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #333c51;padding-bottom:18px}
+strong{letter-spacing:.14em}
+h1{font-size:clamp(2.4rem,6vw,5rem);letter-spacing:-.065em;line-height:1;margin:.6em 0 .3em}
+p{margin:0 0 24px;color:#b5bfd3}
+.stage{position:relative;height:clamp(310px,53vh,600px);border:1px solid #333c51;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#28365d,#101521)}
+.stage:after{content:"";position:absolute;bottom:12%;left:33%;width:34%;height:8%;background:#020309bf;filter:blur(18px);border-radius:50%;pointer-events:none}
+canvas{position:relative;z-index:1;display:block;width:100%;height:100%;touch-action:pan-y}
+button{font:inherit;color:#12182d;background:#aab9ff;padding:9px 18px;border:0;border-radius:5px;cursor:pointer}
+footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+</style>
+<main>
+<header><strong>TSEMI</strong><a href="/">Return to homepage</a></header>
+<h1>Circuit module</h1>
+<p>Move your pointer to tilt the board. Drag across it to rotate.</p>
+<div class="stage"><canvas tabindex="0" aria-label="Illustrative circuit board. Use left and right arrow keys to rotate."></canvas></div>
+<footer><small id="status" role="status">Use the arrow keys when the board is focused.</small><button id="reset" type="button">Reset view</button></footer>
+</main>
+<script src="./vendor/gsap.min.js"></script>
+<script type="module" src="./scene.js"></script>
+</html>

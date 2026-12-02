@@ -1,6 +1,7 @@
 "use client"
 import {useState} from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { BrandLink } from "@/components/brand-link"
 import * as Sheet from "@radix-ui/react-dialog"
 import {ChevronDown, Menu, X, BookOpen, Search} from "lucide-react"
@@ -15,13 +16,15 @@ function Groups({section,desktop=false}:{section:Section;desktop?:boolean}){
   })}</div>)
 }
 export function Header(){
+  const pathname = usePathname()
+  const animatedMenu = pathname === "/" || pathname === "/interactive"
   const [active,setActive]=useState(""), [mobile,setMobile]=useState(false)
   const reduced=useReducedMotion()
   return <header className="site-header"><div className="shell header-inner">
     <BrandLink />
     <NavigationMenu className="desktop" value={active} onValueChange={setActive} aria-label="Main navigation"><NavigationMenuList>{sections.map(s=><NavigationMenuItem key={s.slug} value={s.slug}>
       <NavigationMenuTrigger className="trigger">{s.title}<motion.span aria-hidden animate={{rotate:active===s.slug?180:0}} transition={{duration:reduced?0:.14}}><ChevronDown size={14}/></motion.span></NavigationMenuTrigger>
-      <NavigationMenuContent className="mega"><motion.div className="shell mega-inner" initial={{opacity:reduced?1:0,y:reduced?0:-6}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.2}}>
+      <NavigationMenuContent className={animatedMenu ? "mega preview-mega" : "mega"}><motion.div className="shell mega-inner" initial={animatedMenu ? false : {opacity:reduced?1:0,y:reduced?0:-6}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.2}}>
         <div><p className="eyebrow">Explore</p><h2>{s.title}</h2><p>{s.description}</p><NavigationMenuLink asChild><Link href={'/'+s.slug} className="section-link">Browse {s.title.toLowerCase()}</Link></NavigationMenuLink></div>
         <Groups section={s} desktop/>
       </motion.div></NavigationMenuContent></NavigationMenuItem>)}</NavigationMenuList></NavigationMenu>

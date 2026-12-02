@@ -219,3 +219,146 @@ body {
   background-position: left -4rem bottom -2rem;
   background-size: min(760px, 110vw) auto;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview-mega[data-state="open"] {
+    z-index: 1;
+    animation: preview-menu-enter 240ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .preview-mega[data-state="closed"] {
+    pointer-events: none;
+    animation: preview-menu-exit 180ms ease-in both;
+  }
+}
+
+@keyframes preview-menu-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes preview-menu-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-5px); }
+}
+
+.capability-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.capability-signal {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: .65rem;
+  inset-inline-end: .5rem;
+  width: clamp(5rem, 33%, 11rem);
+  color: var(--primary);
+  pointer-events: none;
+}
+
+.capability-signal path {
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: .13;
+}
+
+.capability-signal circle {
+  opacity: .32;
+}
+
+.capability-card:is(:hover, :focus-within) .capability-signal path {
+  opacity: .48;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .capability-signal path {
+    transition: opacity 180ms ease, filter 180ms ease;
+  }
+
+  .capability-card:is(:hover, :focus-within) .capability-signal path:nth-of-type(2) {
+    transition-delay: 150ms;
+  }
+
+  .capability-card:is(:hover, :focus-within) .capability-signal path:nth-of-type(3) {
+    transition-delay: 300ms;
+  }
+}
+
+.capability-lock path:last-child {
+  opacity: .28;
+  transform-origin: 67px 60px;
+  transform: rotate(-20deg);
+}
+
+.capability-card:is(:hover, :focus-within) .capability-lock path:last-child {
+  transform: rotate(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .capability-lock path:last-child {
+    transition: transform 230ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease, filter 180ms ease;
+  }
+
+  .capability-card:is(:hover, :focus-within) .capability-lock path:last-child {
+    transition-delay: 0s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .support-topic-content {
+    animation: support-topic-enter 280ms cubic-bezier(.3, 0, .2, 1) both;
+  }
+}
+
+@keyframes support-topic-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.support-circuits {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--primary);
+}
+
+.support-circuit-trace {
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: .14;
+}
+
+.support-circuit-pulse {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 6 100;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .support-circuit-pulse {
+    visibility: visible;
+    filter: drop-shadow(0 0 3px currentColor);
+    animation: support-circuit-flow 7s linear infinite;
+  }
+
+  .support-circuits g:nth-child(2n) .support-circuit-pulse {
+    animation-delay: -2.1s;
+  }
+
+  .support-circuits g:nth-child(3n) .support-circuit-pulse {
+    animation-delay: -4.4s;
+  }
+}
+
+@keyframes support-circuit-flow {
+  from { stroke-dashoffset: 6; }
+  to { stroke-dashoffset: -100; }
+}
