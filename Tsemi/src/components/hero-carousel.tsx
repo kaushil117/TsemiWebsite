@@ -70,7 +70,7 @@ export function HeroCarousel() {
                   aria-roledescription="slide"
                   aria-label={`${index + 1} of ${slides.length}`}
                   initial={false}
-                  animate={{ opacity: isActive ? 1 : 0, y: isActive || reducedMotion ? 0 : 6 }}
+                  animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 6 }}
                   transition={{ duration: reducedMotion ? 0 : 0.2 }}
                 >
                   <div>
@@ -86,7 +86,7 @@ export function HeroCarousel() {
                       <motion.div
                         className="hero-icon"
                         initial={false}
-                        animate={{ scale: isActive || reducedMotion ? 1 : 0.94 }}
+                        animate={{ scale: isActive ? 1 : 0.94 }}
                         transition={{ duration: reducedMotion ? 0 : 0.26 }}
                       >
                         <Icon size={80} strokeWidth={1.2} />
