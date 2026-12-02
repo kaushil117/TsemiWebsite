@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP32 signal explorer · TSEMI</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#090e13;color:#eef6fa}
+*{box-sizing:border-box}body{margin:0}main{max-width:1550px;margin:auto;padding:0 clamp(18px,5vw,84px) 24px}
+header,footer,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid #33404b;padding:22px 0}header img{width:118px;display:block}a{color:#bbceda;text-underline-offset:4px}
+section{display:grid;grid-template-columns:minmax(15rem,.72fr) minmax(0,1.5fr);align-items:center;gap:4vw;min-height:74vh;padding:3rem 0}
+h1{font-size:clamp(3rem,5.6vw,6.4rem);line-height:.99;letter-spacing:-.065em;margin:.4em 0}h1 span{display:block;color:#80e7db}
+p{max-width:38ch;color:#bdcad5;line-height:1.65}.viewer{border:1px solid #354650;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#1e3842,#101923 68%);}
+canvas{display:block;width:100%;height:clamp(290px,53vh,590px);touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+.toolbar{background:#111b24;padding:14px 18px;border-top:1px solid #34434d;font-size:.85rem;color:#bdcad5}
+button{border:1px solid #536673;border-radius:30px;padding:8px 15px;background:#192832;color:#edf9fa;cursor:pointer;font:inherit}button:hover{background:#31444f}
+button:focus-visible,canvas:focus-visible,a:focus-visible{outline:2px solid #82eddd;outline-offset:-2px}
+footer{border-top:1px solid #33404b;padding-top:18px;font-size:.82rem;color:#a7b7c2}footer a{margin-right:.7em}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:1rem;padding:1rem 0 2rem}h1 span{display:inline}p{max-width:55ch}}
+</style>
+</head><body><main>
+<header><a href="/interactive" aria-label="TSEMI interactive preview"><img src="logo.svg" alt="TSEMI"></a><a href="/interactive">Previous preview</a></header>
+<section><div><h1>ESP32 <span>signal explorer.</span></h1><p>Follow pulses of light across a concept circuit board. Rotate the assembly to inspect the ESP32-WROOM-32 module and its connections.</p></div>
+<div class="viewer"><canvas tabindex="0" aria-label="Three-dimensional ESP32 circuit assembly. Drag or use arrow keys to rotate."></canvas>
+<div class="toolbar"><span id="status" role="status">Loading module…</span><div><button id="motion" disabled>Pause motion</button> <button id="reset" disabled>Reset view</button></div></div></div></section>
+<footer><span>Illustrative signal paths · ESP32 module by Espressif</span><span>3D geometry adapted from <a href="https://github.com/KiCad/kicad-packages3D/blob/master/RF_Module.3dshapes/ESP32-WROOM-32.wrl">KiCad Libraries</a><a href="MODEL-LICENSE.md">Model license</a></span></footer>
+</main><script type="module" src="./scene.js"></script></body></html>
