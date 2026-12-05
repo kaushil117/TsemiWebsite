@@ -6,6 +6,7 @@ import "./globals.css"
 import { AnnouncementBar } from "@/components/announcement-bar"
 import { Header } from "@/components/navigation/header"
 import { SiteFooter } from "@/components/site-footer"
+import { Analytics } from "@vercel/analytics/next"
 
 import { companyName } from "@/content/brand"
 
@@ -26,6 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header />
         {children}
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   )
