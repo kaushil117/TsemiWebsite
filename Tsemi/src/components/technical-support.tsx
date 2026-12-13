@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useId, useState } from "react"
+import { useId, useState, type ReactNode } from "react"
 import { BookOpen, Building2, CircuitBoard, Cloud, Factory, ShieldCheck, Terminal } from "lucide-react"
 import { supportTopics } from "@/content/support"
 
@@ -24,7 +24,7 @@ const circuitTraces = [
   "M-12 484H208L236 456H510L552 498H797L829 466H1010",
 ]
 
-export function TechnicalSupport() {
+export function TechnicalSupport({ connectors }: { connectors?: Record<string, ReactNode> }) {
   const groupName = useId()
   const [topic, setTopic] = useState<(typeof supportTopics)[number]>(supportTopics[0])
   const Icon = icons[topic.id]
@@ -33,20 +33,20 @@ export function TechnicalSupport() {
 
   return (
     <section id="technical-support" aria-labelledby="technical-support-heading" className="relative isolate border-b border-border bg-background py-12 sm:py-16">
-      <svg className="support-circuits" viewBox="0 0 1000 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      {!connectors && <svg className="support-circuits" viewBox="0 0 1000 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
         {circuitTraces.map(trace => (
           <g key={trace}>
             <path className="support-circuit-trace" d={trace} />
             <path className="support-circuit-pulse" d={trace} pathLength={100} />
           </g>
         ))}
-      </svg>
+      </svg>}
       <div className="shell">
-        <h2 id="technical-support-heading" className="text-center text-3xl font-semibold tracking-tight sm:text-5xl">
+        <h2 data-story-reveal="heading" id="technical-support-heading" className="text-center text-3xl font-semibold tracking-tight sm:text-5xl">
           We Support You as <span className="text-primary">Technical Experts</span>
         </h2>
         <div className="mt-7 grid items-start gap-4 lg:mt-9 lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <fieldset className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1">
+          <fieldset data-story-reveal="content" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1">
             <legend className="sr-only">Support topic</legend>
             {supportTopics.map((option) => {
               const TopicIcon = icons[option.id]
@@ -63,12 +63,13 @@ export function TechnicalSupport() {
                     <TopicIcon size={17} className="shrink-0" aria-hidden="true" />
                     {option.label}
                   </span>
+                  {connectors?.[option.id]}
                 </label>
               )
             })}
           </fieldset>
 
-          <div className="rounded-md border border-border bg-card p-6 sm:p-8">
+          <div data-story-reveal="content" className="rounded-md border border-border bg-card p-6 sm:p-8">
             <div aria-live="polite">
               <div
                 key={topic.id}

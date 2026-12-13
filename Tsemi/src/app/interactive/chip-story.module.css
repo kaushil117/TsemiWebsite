@@ -1,0 +1,143 @@
+.story {
+  background: var(--background);
+}
+.stage {
+  position: relative;
+  min-height: 86svh;
+  background:
+    radial-gradient(ellipse at 50% 57%, var(--stage-halo), transparent 57%),
+    linear-gradient(115deg, var(--background), var(--section-tint) 48%, var(--background));
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3rem;
+  overflow: clip;
+}
+.headline {
+  margin: 0;
+  padding-inline: 1rem;
+  text-align: center;
+  font-size: clamp(2.15rem, 7vw, 7.5rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.product {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 0;
+  perspective: 1200px;
+  pointer-events: none;
+}
+.assembly {
+  position: relative;
+  width: min(52vw, 38svh, 26rem);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(30deg) rotateZ(-18deg);
+}
+.headline em {
+  color: var(--primary);
+  font-style: normal;
+}
+.skip {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--muted-foreground);
+  padding: .65rem 1rem;
+  font-size: .9rem;
+}
+.assembly > div {
+  position: absolute;
+  border-radius: 5%;
+}
+.contacts {
+  inset: 2%;
+  background: radial-gradient(circle at 40% 35%, #ffecb2 0%, #d2ab6e 17%, #5a4527 32%, transparent 38%) 0 0 / 5% 5%;
+}
+.substrate {
+  inset: 0;
+  transform: translateZ(5px);
+  border: 2px solid #678a78;
+  background:
+    radial-gradient(circle, #cba975 18%, transparent 24%) 0 0 / 6% 6%,
+    repeating-linear-gradient(45deg, #375d50 0 1px, transparent 1px 5px),
+    #1c3934;
+  box-shadow: 0 2px #151d1c, 0 4px #93734a, 0 6px #182722;
+}
+.die {
+  inset: 17%;
+  transform: translateZ(15px);
+  border: 2px solid #c4b292;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3%, #24232c88 3% 3.7%),
+    repeating-linear-gradient(90deg, transparent 0 2%, #eadbc87a 2% 2.5%),
+    repeating-linear-gradient(90deg, transparent 0 21%, #152733 21% 23%),
+    conic-gradient(from 35deg, #8ea693, #b3879c, #6f91b9, #bdad7c, #8ea693);
+  box-shadow: 1px 3px #46434d;
+}
+.lid {
+  inset: 6%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  transform: translateZ(23px);
+  border: 1px solid #d9dfe2;
+  color: #303843;
+  background:
+    repeating-linear-gradient(4deg, transparent 0 1px, #ffffff1a 1px 2px, transparent 2px 3px),
+    linear-gradient(125deg, #eef0f0, #939eaa 25%, #e4e7e7 46%, #a0aab1 67%, #d1d9dd 89%, #a6b0b9);
+  box-shadow: inset 2px 2px 2px #fffc, inset -2px -2px 2px #65717b, 0 2px #98a0a6, 0 4px #67737d, 0 6px #414b54;
+}
+.lid::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border: 1px solid #56616b52;
+  border-radius: 4%;
+}
+.lid::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  bottom: 10%;
+  width: 4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #7c858d;
+  box-shadow: inset 1px 1px 2px #3a444e, 0 1px 1px #ffffffb3;
+}
+.lid strong { font-size: clamp(1.5rem, 5vw, 4rem); letter-spacing: -.065em; line-height: 1; text-shadow: 0 1px #ffffff9c; }
+.lid span { font-size: clamp(.45rem, .8vw, .65rem); letter-spacing: .18em; margin-top: .55em; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story { height: 300svh; view-timeline-name: --chip-story; }
+    .stage { position: sticky; top: 0; height: 100svh; align-content: stretch; }
+    .headline, .product { grid-area: 1 / 1; align-self: center; }
+    .product { z-index: 1; animation: arrive linear both; }
+    .headline { animation: recede linear both; }
+    .assembly { animation: tilt linear both; }
+    .assembly > :nth-child(2) { animation: board-lift linear both; }
+    .assembly > :nth-child(3) { animation: die-lift linear both; }
+    .assembly > :last-child { animation: lid-lift linear both; }
+    .story .product, .story .headline, .story .assembly, .story .assembly > div {
+      animation-timeline: --chip-story;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@keyframes arrive {
+  0% { opacity: 0; transform: translateY(58svh); }
+  12% { opacity: 1; }
+  45%, 54% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(12svh); }
+}
+@keyframes recede { 0%, 52% { opacity: 1; } 78%, 100% { opacity: 0; } }
+@keyframes tilt { 0%, 54% { transform: rotateX(30deg) rotateZ(-18deg); } 100% { transform: rotateX(62deg) rotateZ(-18deg); } }
+@keyframes board-lift { 0%, 54% { transform: translateZ(5px); } 100% { transform: translateZ(4svh); } }
+@keyframes die-lift { 0%, 54% { transform: translateZ(15px); } 100% { transform: translateZ(15svh); } }
+@keyframes lid-lift { 0%, 54% { transform: translateZ(23px); } 100% { transform: translateZ(29svh); } }

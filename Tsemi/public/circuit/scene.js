@@ -11,7 +11,8 @@ try {
   status.textContent = "This browser needs WebGL to display the circuit module.";
   reset.disabled = true;
 }
-if (renderer) start();
+const chipLabelFont = '600 96px "Bricolage Grotesque"';
+if (renderer) document.fonts.load(chipLabelFont, "TSEMI").then(start, start);
 
 function start() {
   const scene = new THREE.Scene();
@@ -67,7 +68,7 @@ function start() {
   mark.height = 160;
   const pen = mark.getContext("2d");
   pen.fillStyle = "#ddd8c9";
-  pen.font = "600 96px system-ui";
+  pen.font = chipLabelFont + ", Arial, sans-serif";
   pen.textAlign = "center";
   pen.fillText("TSEMI", 256, 112);
   const ink = new THREE.CanvasTexture(mark);

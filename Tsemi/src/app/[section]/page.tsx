@@ -40,7 +40,7 @@ export default async function SectionPage({ params }: Props) {
               { title: "Leadership", people: companyProfile.leadership },
               { title: "Board of directors", people: companyProfile.board },
             ].map(({ title, people }) => (
-              <div key={title} className="rounded-md border border-border bg-card p-6">
+              <div key={title} className="index-panel">
                 <h2>{title}</h2>
                 <ul className="space-y-3">
                   {people.map(({ name, role }) => (

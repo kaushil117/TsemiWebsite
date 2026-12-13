@@ -2,6 +2,7 @@
 import {useState} from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { ThemeToggle } from "./theme-toggle"
 import { BrandLink } from "@/components/brand-link"
 import * as Sheet from "@radix-ui/react-dialog"
 import {ChevronDown, Menu, X, BookOpen, Search} from "lucide-react"
@@ -17,7 +18,7 @@ function Groups({section,desktop=false}:{section:Section;desktop?:boolean}){
 }
 export function Header(){
   const pathname = usePathname()
-  const animatedMenu = pathname === "/" || pathname === "/interactive"
+  const animatedMenu = pathname === "/interactive"
   const [active,setActive]=useState(""), [mobile,setMobile]=useState(false)
   const reduced=useReducedMotion()
   return <header className="site-header"><div className="shell header-inner">
@@ -29,9 +30,10 @@ export function Header(){
         <Groups section={s} desktop/>
       </motion.div></NavigationMenuContent></NavigationMenuItem>)}</NavigationMenuList></NavigationMenu>
     <div className="header-utilities">
-      <Link className="docs external-docs" href="/#technical-support"><BookOpen size={17} aria-hidden="true"/> Technical support</Link>
+      <Link className="docs external-docs" href="/#technical-support" aria-label="Technical support" title="Technical support"><BookOpen size={17} aria-hidden="true"/><span>Technical support</span></Link>
       <Link className="docs" href="/contact">Contact</Link>
       <Link className="docs min-w-11" href="/search" aria-label="Search"><Search size={20} aria-hidden="true"/></Link>
+      <ThemeToggle />
     </div>
     <Sheet.Root open={mobile} onOpenChange={setMobile}><Sheet.Trigger className="hamb" aria-label="Open navigation"><Menu/></Sheet.Trigger>
     <Sheet.Portal><Sheet.Overlay className="shade"/><Sheet.Content className="drawer" aria-describedby={undefined}><div className="drawer-top"><Sheet.Title>Main navigation</Sheet.Title><Sheet.Close aria-label="Close navigation"><X/></Sheet.Close></div>

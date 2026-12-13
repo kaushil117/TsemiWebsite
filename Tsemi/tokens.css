@@ -22,8 +22,8 @@
   --destructive: #A2252B;
   --destructive-foreground: #FBFAF6;
   --radius: 0.5rem;
-  --font-body: "Geist Variable", "Geist", Arial, sans-serif;
-  --font-data: "IBM Plex Mono", Consolas, monospace;
+  --font-body: "Bricolage Grotesque", Arial, sans-serif;
+  --font-data: var(--font-body);
   --motion-fast: 140ms;
   --motion-panel: 200ms;
   --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);

@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
 import { Cloud, Cpu, Layers3, Radio, ShieldCheck, Wrench } from "lucide-react"
@@ -84,7 +85,7 @@ const capabilities = [
   },
 ]
 
-export function BuildSmart() {
+export function BuildSmart({ artwork }: { artwork?: Record<string, ReactNode> }) {
   const reducedMotion = useReducedMotion()
 
   return (
@@ -94,12 +95,13 @@ export function BuildSmart() {
       className="border-b border-border bg-card py-12 sm:py-16"
     >
       <div className="shell">
-        <h2 id="build-smart-title" className="text-center text-3xl font-semibold tracking-tight sm:text-5xl">
+        <h2 data-story-reveal="heading" id="build-smart-title" className="text-center text-3xl font-semibold tracking-tight sm:text-5xl">
           Build Smart with <span className="text-primary">{brandName}</span>
         </h2>
         <div className="mt-7 grid auto-rows-fr gap-3 sm:grid-cols-2 lg:mt-9 lg:grid-cols-4">
           {capabilities.map(({ id, title, description, icon: Icon, links, signalPaths }, index) => (
             <motion.article
+              data-story-reveal="content"
               key={id}
               className={`capability-card flex flex-col rounded-md border border-border p-5 lg:p-6 ${
                 index < 2 ? "bg-secondary lg:col-span-2" : "bg-background"
@@ -107,10 +109,10 @@ export function BuildSmart() {
               whileHover={reducedMotion ? undefined : { y: -3 }}
               transition={{ duration: 0.16 }}
             >
-              <svg className={id === "security" ? "capability-signal capability-lock" : "capability-signal"} viewBox="0 0 180 120" fill="none" aria-hidden="true">
+              {artwork?.[id] ?? <svg className={id === "security" ? "capability-signal capability-lock" : "capability-signal"} viewBox="0 0 180 120" fill="none" aria-hidden="true">
                 {signalPaths.map(path => <path key={path} d={path} />)}
                 {id === "wireless" && <circle cx="90" cy="104" r="5" fill="currentColor" />}
-              </svg>
+              </svg>}
               <div className="flex size-11 items-center justify-center rounded-md bg-card text-primary">
                 <Icon size={22} strokeWidth={1.65} aria-hidden="true" />
               </div>

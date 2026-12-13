@@ -10,9 +10,9 @@ export function Explorer() {
   const [selected, setSelected] = useState(sections[0])
   return (
     <section className={`shell ${styles.explorer}`} id="explore" aria-labelledby="explore-title">
-      <h2 id="explore-title">Explore TSEMI</h2>
+      <h2 data-story-reveal="heading" id="explore-title">Explore TSEMI</h2>
       <div className={styles.grid}>
-        <div className={styles.choices} role="group" aria-label="Choose a topic">
+        <div data-story-reveal="content" className={styles.choices} role="group" aria-label="Choose a topic">
           {sections.map(section => (
             <button key={section.slug} type="button" aria-pressed={section === selected}
               aria-controls="topic-details" onClick={() => setSelected(section)}>
@@ -20,7 +20,7 @@ export function Explorer() {
             </button>
           ))}
         </div>
-        <div id="topic-details" className={styles.panel} aria-live="polite">
+        <div data-story-reveal="content" id="topic-details" className={styles.panel} aria-live="polite">
           <div key={selected.slug} className={styles.content}>
             <h3>{selected.title}</h3>
             <p>{selected.description}</p>

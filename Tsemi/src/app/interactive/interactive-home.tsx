@@ -6,10 +6,10 @@ import { GetInTouch } from "@/components/get-in-touch"
 import { Explorer } from "./explorer"
 import styles from "./preview.module.css"
 
-export default function InteractiveHome() {
+export default function InteractiveHome({ hero }: { hero?: React.ReactNode }) {
   return (
     <main id="main" className={styles.preview}>
-      <section className={styles.hero}>
+      {hero ?? <section className={styles.hero}>
         <div className={`shell ${styles.heroGrid}`}>
           <div>
             <h1>Silicon for the <em>connected edge.</em></h1>
@@ -29,7 +29,7 @@ export default function InteractiveHome() {
             <figcaption>Chip package <span>Concept view</span></figcaption>
           </figure>
         </div>
-      </section>
+      </section>}
       <Explorer />
       <BuildSmart />
       <TechnicalSupport />

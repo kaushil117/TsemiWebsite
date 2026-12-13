@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
-import "@fontsource-variable/geist"
-import "@fontsource/ibm-plex-mono/400.css"
-import "@fontsource/ibm-plex-mono/500.css"
 import "./globals.css"
+import { initializeTheme } from "@/lib/site-theme"
 import { AnnouncementBar } from "@/components/announcement-bar"
 import { Header } from "@/components/navigation/header"
 import { SiteFooter } from "@/components/site-footer"
@@ -20,7 +18,11 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
+        <link rel="stylesheet" href="/fonts/bricolage-grotesque.css" />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <AnnouncementBar />

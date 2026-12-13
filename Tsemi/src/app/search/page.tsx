@@ -24,7 +24,7 @@ export default async function SearchPage({
   }
 
   return (
-    <main id="main" className="shell index">
+    <main id="main" className="shell index search-page">
       <h1>Search {brandName}</h1>
       <form action="/search" method="get" className="site-form">
         <label htmlFor="query">Search products, software and resources</label>

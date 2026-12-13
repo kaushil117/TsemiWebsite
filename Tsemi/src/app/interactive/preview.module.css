@@ -1,39 +1,10 @@
-:global(body):has(.preview) {
-  color-scheme: dark;
-  --background: #0c0e15;
-  --foreground: #f4f6ff;
-  --card: #151924;
-  --popover: #151924;
-  --muted: #1b2030;
-  --muted-foreground: #b5bfd3;
-  --primary: #aab9ff;
-  --primary-hover: #c9d3ff;
-  --primary-foreground: #12182d;
-  --accent: #242e50;
-  --accent-foreground: #d7e0ff;
-  --secondary: #101521;
-  --secondary-foreground: #c5cee0;
-  --border: #333c51;
-  --input: #737f9a;
-  --ring: #9eafff;
-  --destructive: #ff9da6;
-  --destructive-foreground: #260b11;
-}
-:global(body):has(.preview) :global([data-brand-logo="light"]) { display: none; }
-:global(body):has(.preview) :global([data-brand-logo="dark"]) { display: block; }
-
-.preview :global(#build-smart) { background-image: url("/tsemi/floorplan-dark.svg"); }
-.preview :global(#technical-support) { background-image: url("/tsemi/chip-dark.svg"); }
-.preview :global(#get-in-touch) { background-image: url("/tsemi/traces-dark.svg"); }
-
 .hero {
   background:
-    url("/tsemi/traces-dark.svg") right bottom / min(60rem, 100%) auto no-repeat,
-    radial-gradient(ellipse at 75% 45%, #28365d, transparent 57%),
-    linear-gradient(135deg, #101420, #080a10);
+    radial-gradient(ellipse at 75% 45%, var(--stage-halo), transparent 65%),
+    linear-gradient(135deg, var(--section-tint), var(--background));
 }
 .studio { position: relative; display: grid; place-items: center; aspect-ratio: 1.25; width: 100%; max-width: 44rem; margin: auto; perspective: 1000px; }
-.studio::before { content: ""; position: absolute; width: 51%; height: 23%; bottom: 18%; border-radius: 50%; background: #020309bf; filter: blur(20px); }
+.studio::before { content: ""; position: absolute; width: 51%; height: 23%; bottom: 18%; border-radius: 50%; background: var(--stage-shadow); filter: blur(20px); }
 .studio figcaption { position: absolute; bottom: 0; display: flex; gap: .75rem; align-items: center; font: .8rem var(--font-data); }
 .studio figcaption span { color: var(--muted-foreground); }
 .package { position: relative; width: 54%; aspect-ratio: 1; transform-style: preserve-3d; transform: rotateX(53deg) rotateZ(-32deg); }
@@ -97,4 +68,116 @@
   .choices { flex-direction: row; flex-wrap: wrap; }
   .choices button { padding: .55rem .75rem; }
   .choices svg { display: none; }
+}
+
+/* The scroll story shares a continuous surface from the chip reveal to the inquiry form. */
+:global([data-chip-story]) .preview {
+  background: linear-gradient(180deg, var(--background) 38%, var(--section-tint) 62%, var(--background) 88%, var(--contact-tint));
+}
+
+:global([data-chip-story]) .preview > section[id] {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  border: 0;
+  background: transparent;
+  scroll-margin-top: 6rem;
+}
+
+:global([data-chip-story]) .preview > section[id] h2 {
+  font-size: clamp(2.5rem, 5.6vw, 5.6rem);
+  font-weight: 540;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+:global([data-chip-story]) .preview :is(.grid, .panel, .choices, :global(.capability-card), :global(.border-border.rounded-md)) {
+  border: 0;
+  background-color: transparent;
+}
+
+:global([data-chip-story]) .grid {
+  margin-top: clamp(2rem, 4vw, 4rem);
+  border-radius: 0;
+  gap: clamp(1rem, 5vw, 6rem);
+  overflow: visible;
+}
+
+:global([data-chip-story]) .choices {
+  align-self: start;
+  padding: 0;
+}
+
+:global([data-chip-story]) .choices button[aria-pressed="true"] {
+  color: var(--primary);
+  background: var(--secondary);
+}
+
+:global([data-chip-story]) .panel {
+  padding: .75rem 0;
+}
+
+:global([data-chip-story]) .resources a {
+  border: 0;
+}
+
+:global([data-chip-story]) .preview :global(.capability-card) {
+  padding: clamp(1.25rem, 2.8vw, 3rem);
+  border-top: 1px solid var(--card-line);
+  border-radius: 0;
+  background: transparent;
+}
+
+:global([data-chip-story]) .preview :global(.capability-card h3) {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+:global([data-chip-story]) .preview :global(.support-topic-content > .bg-secondary) {
+  background: linear-gradient(120deg, var(--secondary), transparent);
+}
+
+:global([data-chip-story]) .preview :global(#technical-support input:checked + span) {
+  background-color: var(--secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview :global([data-story-reveal][data-reveal="waiting"]) {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+
+  .preview :global([data-story-reveal="heading"][data-reveal="waiting"]) {
+    translate: 0 2.75rem;
+  }
+
+  .preview :global([data-story-reveal][data-reveal="visible"]) {
+    transition:
+      opacity 600ms var(--story-reveal-delay, 0ms) cubic-bezier(.25, .1, .25, 1),
+      translate 780ms var(--story-reveal-delay, 0ms) cubic-bezier(.25, .1, .25, 1);
+  }
+
+  .preview :global(:is(section:target) [data-story-reveal]),
+  .preview :global([data-story-reveal]:focus-within) {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(body:has([data-chip-story]) .site-header:not(:focus-within)) {
+    animation: story-nav-rise 560ms cubic-bezier(.22, .68, .18, 1) backwards;
+  }
+
+  :global(body:has([data-chip-story]) .site-header .preview-mega[data-state="open"]),
+  :global(body:has([data-chip-story]) .drawer[data-state="open"]) {
+    animation: story-nav-rise 320ms cubic-bezier(.22, .68, .18, 1) backwards;
+  }
+}
+
+@keyframes story-nav-rise {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
 }

@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: 1rem/1.5 "Bricolage Grotesque", Arial, sans-serif;
+}
+header .demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+header img { display: block; width: 118px; }
+.demo-logo-light { display: none; }
+:root[data-theme="light"] .demo-logo-light { display: block; }
+:root[data-theme="light"] .demo-logo-dark { display: none; }
+button[data-theme-toggle] {
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--primary);
+}
+button[data-theme-toggle]:hover { background: var(--accent); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }

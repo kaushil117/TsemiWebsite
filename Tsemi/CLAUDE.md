@@ -83,8 +83,8 @@ All sections (Hardware, Software, Solutions, Developers, Company) follow this sc
 --primary: #00665F           /* Brand green */
 --card: #FFFFFF
 --background: #F5F8F7
---font-body: "Instrument Sans", Arial, sans-serif
---font-data: "IBM Plex Mono", Consolas, monospace
+--font-body: "Bricolage Grotesque", Arial, sans-serif
+--font-data: var(--font-body)
 ```
 
 ---
